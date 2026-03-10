@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Access Code</title>
+</head>
+
+<body style="text-align:center;font-family:sans-serif">
+
+<h1>Your Daily Access Code</h1>
+
+<h2 id="code"></h2>
+
+<script>
+const today = new Date();
+const day = today.getDate();
+const month = today.getMonth()+1;
+
+const code = "FF" + day + month;
+
+document.getElementById("code").innerHTML = code;
+</script>
+
+</body>
+</html>
