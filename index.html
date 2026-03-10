@@ -6,18 +6,34 @@
 
 <body style="text-align:center;font-family:sans-serif">
 
-<h1>Your Daily Access Code</h1>
+<h2>Enter Telegram ID</h2>
 
-<h2 id="code"></h2>
+<input type="text" id="uid" placeholder="Enter your Telegram ID">
+
+<button onclick="generate()">Get Access Code</button>
+
+<h3 id="result"></h3>
 
 <script>
+
+function generate(){
+
+const uid = document.getElementById("uid").value;
+
 const today = new Date();
 const day = today.getDate();
 const month = today.getMonth()+1;
 
-const code = "FF" + day + month;
+const base = "FF"+day+month;
 
-document.getElementById("code").innerHTML = code;
+const part = uid.slice(-4);
+
+const code = base+"-"+part;
+
+document.getElementById("result").innerHTML="Your Access Code: "+code;
+
+}
+
 </script>
 
 </body>
